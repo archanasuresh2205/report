@@ -496,11 +496,11 @@ Each input window of 400 time steps (with 6 features per step) first passes thro
 
 Each of the 96-dimensional LSTM hidden state outputs passes through a dropout layer (rate 0.2) for regularization. The regularized outputs from all time steps are then passed to a dense (fully connected) layer that maps the 96 hidden features to 2 class scores, followed by a softmax layer that converts these scores into class probabilities. Finally, a threshold of 0.8 is applied to produce a binary fault/normal classification for every individual time step in the sequence.
 
-\begin{figure}
+\begin{figure}[H]
     \centering
     \includegraphics[width=1\linewidth]{lstm_archi.pdf}
-    \caption{Enter Caption}
-    \label{fig:placeholder}
+    \caption{LSTM Architecture}
+    \label{fig:lstm-architecture}
 \end{figure}
 
 \begin{table}[H]
@@ -604,35 +604,41 @@ Since the models were configured for sequence-to-sequence classification, each p
 \end{table}
 
 \subsection{Evaluation Metrics}
-Accuracy alone is not sufficient for fault detection. A model may show high accuracy if most samples are normal, but still fail to detect fault samples properly. Therefore, precision, recall, and F1-score were also considered. The metrics below correspond to the LSTM model.
+Accuracy alone is not sufficient for fault detection. A model may show high accuracy if most samples are normal, but still fail to detect fault samples properly. Therefore, precision, recall, and F1-score were also considered. The metrics below compare the LSTM and GRU models.
 
 \begin{table}[H]
 \centering
-\begin{tabular}{|L{2.5cm}|C{1.8cm}|C{3cm}|L{4cm}|}
+\begin{tabular}{|L{2.3cm}|C{1.7cm}|C{1.7cm}|C{2.8cm}|L{3.6cm}|}
 \hline
-\hcell{Metric} & \hcell{Value} & \hcell{Formula} & \hcell{Description} \\
+\hcell{Metric} & \hcell{LSTM} & \hcell{GRU} & \hcell{Formula} & \hcell{Description} \\
 \hline
-Accuracy & 99.56\% & $\dfrac{TP + TN}{\text{Total}}$ & Proportion of correct predictions out of all predictions \\
+Accuracy & 99.56\% & 99.40\% & $\dfrac{TP + TN}{\text{Total}}$ & Proportion of correct predictions out of all predictions \\
 \hline
-Precision & 99.32\% & $\dfrac{TP}{TP + FP}$ & How many positive predictions are actually correct \\
+Precision & 99.32\% & 99.27\% & $\dfrac{TP}{TP + FP}$ & How many positive predictions are actually correct \\
 \hline
-Recall & 99.79\% & $\dfrac{TP}{TP + FN}$ & How many actual positive cases were correctly identified \\
+Recall & 99.79\% & 99.50\% & $\dfrac{TP}{TP + FN}$ & How many actual positive cases were correctly identified \\
 \hline
-F1-Score & 99.55\% & $\dfrac{2 \cdot P \cdot R}{P + R}$ & Harmonic mean of precision and recall \\
+F1-Score & 99.55\% & 99.38\% & $\dfrac{2 \cdot P \cdot R}{P + R}$ & Harmonic mean of precision and recall \\
 \hline
 \end{tabular}
-\caption{Evaluation metrics for the LSTM model}
+\caption{Evaluation metrics for the LSTM and GRU models}
 \end{table}
 
-The LSTM model achieved an accuracy of 99.56\%, indicating that most normal and fault samples were correctly classified. The precision of 99.32\% shows that the number of false fault alarms was very low. The recall of 99.79\% indicates that the model successfully detected almost all actual fault samples, meaning very few faults were missed. The F1-score of 99.55\% confirms a strong balance between precision and recall. Overall, these results demonstrate that the proposed LSTM model is highly effective for sequence-based fault detection using three-phase voltage and current signals.
-
+The LSTM model achieved an accuracy of 99.56\%, precision of 99.32\%, recall of 99.79\%, and F1-score of 99.55\%. The GRU model achieved an accuracy of 99.40\%, precision of 99.27\%, recall of 99.50\%, and F1-score of 99.38\%. Both models therefore provide highly reliable sequence-based fault detection using three-phase voltage and current signals. The LSTM gives slightly higher detection performance, while the GRU achieves comparable results with a simpler recurrent architecture.
 \subsection{Confusion Matrix}
 The confusion matrix summarises the model's predictions against the true labels across four outcomes.
-\begin{figure}
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1\linewidth]{LSTM_confusion_matrix.pdf}
-    \caption{LSTM Confusion Matrix}
-    \label{fig:placeholder}
+    \begin{minipage}{0.47\linewidth}
+        \centering
+        \includegraphics[width=0.72\linewidth]{LSTM_confusion_matrix_matched.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}{0.47\linewidth}
+        \centering
+        \includegraphics[width=0.72\linewidth]{GRU_confusion_matrix_matched.pdf}
+    \end{minipage}
+    \caption{LSTM and GRU Confusion Matrices}
+    \label{fig:lstm-gru-confusion-matrices}
 \end{figure}
 
 \begin{table}[H]
@@ -736,4 +742,6 @@ The threshold value was selected based on validation results obtained during mod
 \subsection{Output Monitoring and Visualization}
 Display blocks are incorporated to monitor the operation of the deployed model. When no fault is present, the probability remains below the threshold and the output stays at 0. When a fault is introduced through the Three-Phase Fault block, the voltage and current waveforms change significantly. The network recognises these abnormal temporal patterns and increases the fault probability. Once the threshold is exceeded, the system output changes to 1, indicating successful fault detection.
 \end{document}
+
+
 
