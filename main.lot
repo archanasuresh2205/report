@@ -1,0 +1,22 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Fault resistance values and their interpretation}}{9}{}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Fault timing cases}}{9}{}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Combination of parameters for fault simulations}}{10}{}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Total number of simulations}}{10}{}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Raw dataset dimensions}}{10}{}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Logged signals and their description}}{10}{}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Binary labelling scheme}}{11}{}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Overlapping window sample ranges}}{12}{}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Assignment of dominant window labels}}{12}{}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces Symbols used in z-score normalization}}{13}{}%
+\contentsline {table}{\numberline {3.11}{\ignorespaces Dataset split into training, validation, and testing sets}}{13}{}%
+\contentsline {table}{\numberline {3.12}{\ignorespaces Comparison of LSTM and GRU architectures}}{15}{}%
+\contentsline {table}{\numberline {3.13}{\ignorespaces LSTM model layer configuration}}{17}{}%
+\contentsline {table}{\numberline {3.14}{\ignorespaces GRU model layer configuration}}{17}{}%
+\contentsline {table}{\numberline {3.15}{\ignorespaces Training configuration shared by both models}}{18}{}%
+\contentsline {table}{\numberline {3.16}{\ignorespaces Sample label definitions}}{18}{}%
+\contentsline {table}{\numberline {3.17}{\ignorespaces Evaluation metrics for the LSTM model}}{19}{}%
+\contentsline {table}{\numberline {3.18}{\ignorespaces Confusion matrix terminology}}{19}{}%
+\contentsline {table}{\numberline {3.19}{\ignorespaces Fault control switch states}}{22}{}%

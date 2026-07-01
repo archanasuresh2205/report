@@ -1,0 +1,40 @@
+\contentsline {chapter}{\numberline {1}Introduction}{5}{}%
+\contentsline {chapter}{\numberline {2}Objective}{6}{}%
+\contentsline {chapter}{\numberline {3}Methodology}{7}{}%
+\contentsline {section}{\numberline {3.1}Data Collection}{8}{}%
+\contentsline {subsection}{\numberline {3.1.1}Automated Simulation and Scenario Generation}{8}{}%
+\contentsline {subsection}{\numberline {3.1.2}Fault Resistance Selection}{8}{}%
+\contentsline {subsection}{\numberline {3.1.3}Fault Timing}{9}{}%
+\contentsline {subsection}{\numberline {3.1.4}Number of Simulations}{9}{}%
+\contentsline {subsection}{\numberline {3.1.5}Signal Logging and Input Arrangement}{10}{}%
+\contentsline {subsection}{\numberline {3.1.6}Labelling}{10}{}%
+\contentsline {section}{\numberline {3.2}Data Pre-processing}{11}{}%
+\contentsline {subsection}{\numberline {3.2.1}Conversion of Logged Data}{11}{}%
+\contentsline {subsection}{\numberline {3.2.2}Signal Column Validation}{11}{}%
+\contentsline {subsection}{\numberline {3.2.3}Data Windowing}{11}{}%
+\contentsline {subsection}{\numberline {3.2.4}Overlapping Windows}{11}{}%
+\contentsline {subsection}{\numberline {3.2.5}Sequence-to-Sequence Labels}{12}{}%
+\contentsline {subsection}{\numberline {3.2.6}Dominant Window Label}{12}{}%
+\contentsline {subsection}{\numberline {3.2.7}Z-Score Normalization}{12}{}%
+\contentsline {subsection}{\numberline {3.2.8}Dataset Splitting}{13}{}%
+\contentsline {section}{\numberline {3.3}Theoretical Background}{13}{}%
+\contentsline {subsection}{\numberline {3.3.1}Neural Networks}{13}{}%
+\contentsline {subsection}{\numberline {3.3.2}Types of Neural Networks}{14}{}%
+\contentsline {subsection}{\numberline {3.3.3}Long Short-Term Memory (LSTM)}{14}{}%
+\contentsline {subsection}{\numberline {3.3.4}Gated Recurrent Unit (GRU)}{15}{}%
+\contentsline {section}{\numberline {3.4}Model Architecture and Training}{16}{}%
+\contentsline {subsection}{\numberline {3.4.1}LSTM Model Architecture}{16}{}%
+\contentsline {subsection}{\numberline {3.4.2}GRU Model Architecture}{17}{}%
+\contentsline {subsection}{\numberline {3.4.3}Training Configuration}{17}{}%
+\contentsline {subsection}{\numberline {3.4.4}Sequence Output Mode}{18}{}%
+\contentsline {section}{\numberline {3.5}Model Evaluation}{18}{}%
+\contentsline {subsection}{\numberline {3.5.1}Evaluation Approach}{18}{}%
+\contentsline {subsection}{\numberline {3.5.2}Evaluation Metrics}{19}{}%
+\contentsline {subsection}{\numberline {3.5.3}Confusion Matrix}{19}{}%
+\contentsline {section}{\numberline {3.6}Integration into Simulink}{21}{}%
+\contentsline {subsection}{\numberline {3.6.1}Simulink Input Signals}{21}{}%
+\contentsline {subsection}{\numberline {3.6.2}Simulink Model Architecture}{21}{}%
+\contentsline {subsection}{\numberline {3.6.3}Signal Pre-processing and Feature Normalization}{22}{}%
+\contentsline {subsection}{\numberline {3.6.4}Stateful Prediction Block}{22}{}%
+\contentsline {subsection}{\numberline {3.6.5}Fault Classification Logic}{23}{}%
+\contentsline {subsection}{\numberline {3.6.6}Output Monitoring and Visualization}{23}{}%
