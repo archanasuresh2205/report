@@ -2,6 +2,7 @@
 \usepackage{float}
 \usepackage{times}
 \usepackage{graphicx}
+\DeclareGraphicsRule{.svg}{pdf}{.pdf}{}
 \usepackage{setspace}
 \usepackage{ragged2e}
 \usepackage{array}
@@ -629,15 +630,9 @@ The LSTM model achieved an accuracy of 99.56\%, precision of 99.32\%, recall of 
 The confusion matrix summarises the model's predictions against the true labels across four outcomes.
 \begin{figure}[H]
     \centering
-    \begin{minipage}{0.47\linewidth}
-        \centering
-        \includegraphics[width=0.72\linewidth]{LSTM_confusion_matrix_matched.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}{0.47\linewidth}
-        \centering
-        \includegraphics[width=0.72\linewidth]{GRU_confusion_matrix_matched.pdf}
-    \end{minipage}
-    \caption{LSTM and GRU Confusion Matrices}
+    \includegraphics[width=0.49\textwidth]{GRU_confusion_matrix_matched.svg}\hfill
+    \includegraphics[width=0.49\textwidth]{LSTM_confusion_matrix_matched.svg}
+    \caption{GRU and LSTM Confusion Matrices}
     \label{fig:lstm-gru-confusion-matrices}
 \end{figure}
 
@@ -742,6 +737,8 @@ The threshold value was selected based on validation results obtained during mod
 \subsection{Output Monitoring and Visualization}
 Display blocks are incorporated to monitor the operation of the deployed model. When no fault is present, the probability remains below the threshold and the output stays at 0. When a fault is introduced through the Three-Phase Fault block, the voltage and current waveforms change significantly. The network recognises these abnormal temporal patterns and increases the fault probability. Once the threshold is exceeded, the system output changes to 1, indicating successful fault detection.
 \end{document}
+
+
 
 
 
